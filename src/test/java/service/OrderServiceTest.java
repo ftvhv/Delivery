@@ -5,7 +5,7 @@ import by.delivery.model.Dish;
 import by.delivery.model.Order;
 import by.delivery.repository.InMemoryOrderRepository;
 import by.delivery.repository.OrderRepository;
-import by.delivery.service.OrderService; // <--- ДОБАВЛЕН ЭТОТ ИМПОРТ
+import by.delivery.service.OrderService; 
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 
