@@ -157,7 +157,7 @@ class OrderServiceTest {
         Order order = new Order(
                 new Customer(1, "Dima"),
                 List.of(
-                        new Dish("Salad", 7),
+                        new Dish("Salad", 1),
                         new Dish("Coffee", 3)
                 )
         );
