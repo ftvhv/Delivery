@@ -27,7 +27,7 @@ public class OrderService {
     private final Counter ordersTotalCounter;
     private final Counter ordersSuccessCounter;
     private final Counter ordersErrorCounter;
-    private final OrderRepository repository; // <-- Вернул это поле!
+    private final OrderRepository repository; 
     private final ApplicationConfig config;
 
     public OrderService(OrderRepository repository, ApplicationConfig config, MeterRegistry meterRegistry) {
@@ -63,7 +63,6 @@ public class OrderService {
     }
 
     public static void main(String[] args) throws Exception {
-        // 1. Определение пути к конфигурации
         String configPath = System.getProperty("app.config");
         if (configPath == null || configPath.isEmpty()) {
             configPath = System.getenv("APP_CONFIG");
@@ -77,7 +76,6 @@ public class OrderService {
         logger.info("Окружение: {}, Мин. сумма: {}, Стоимость доставки: {}", 
                 config.getEnvironment(), config.getMinOrderAmount(), config.getDeliveryCost());
 
-        // 2. Проверка секретного токена
         String secretToken = System.getenv("APP_SECRET_TOKEN");
         if (secretToken == null || secretToken.isEmpty()) {
             secretToken = config.getSecretToken();
@@ -90,7 +88,6 @@ public class OrderService {
             logger.info("Секретный токен успешно загружен (длина: {} символов)", secretToken.length());
         }
 
-        // 3. Инициализация метрик и сервера
         PrometheusMeterRegistry registry = new PrometheusMeterRegistry(
                 io.micrometer.prometheus.PrometheusConfig.DEFAULT
         );
@@ -113,7 +110,6 @@ public class OrderService {
             server.stop(0);
         }));
 
-        // 4. Демонстрационный сценарий
         OrderRepository repository = new InMemoryOrderRepository();
         OrderService service = new OrderService(repository, config, registry);
         
@@ -125,7 +121,6 @@ public class OrderService {
         
         logger.info("Эксперимент завершен. Конфигурация {} применена успешно.", config.getEnvironment());
 
-        // 5. Умное завершение: в Jenkins выходим сразу, локально - ждем
         String buildNumber = System.getenv("BUILD_NUMBER");
         if (buildNumber != null && !buildNumber.isEmpty()) {
             logger.info("Обнаружено окружение Jenkins (Build #{}). Завершение работы...", buildNumber);
